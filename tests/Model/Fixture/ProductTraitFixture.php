@@ -10,14 +10,12 @@ use Sylius\Component\Core\Model\Product as BaseProduct;
 
 final class ProductTraitFixture extends BaseProduct implements ProductInterface
 {
-    use ProductTrait {
-        ProductTrait::__construct as private _initializePriceTiers;
-    }
+    use ProductTrait;
 
     public function __construct()
     {
         parent::__construct();
 
-        $this->_initializePriceTiers();
+        $this->initializePriceTiers();
     }
 }

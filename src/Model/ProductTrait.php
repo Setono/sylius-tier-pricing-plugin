@@ -14,7 +14,7 @@ trait ProductTrait
     #[ORM\OneToMany(targetEntity: PriceTierInterface::class, mappedBy: 'product', cascade: ['all'], orphanRemoval: true)]
     protected Collection $priceTiers;
 
-    public function __construct()
+    private function initializePriceTiers(): void
     {
         $this->priceTiers = new ArrayCollection();
     }

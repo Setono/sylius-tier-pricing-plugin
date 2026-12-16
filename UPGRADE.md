@@ -1,6 +1,6 @@
 # Upgrade from 1.x to 2.x
 
-For most consumers the upgrade is two steps: bump the Composer constraints and re-run install. The plugin still ships the same `PriceTier` resource, the same `PriceTierProvider`, and the same `sylius.order_processor` (priority 15) that calculates per-unit `tier_pricing` adjustments.
+For most consumers the upgrade is three steps: bump the Composer constraints, re-run install and [update the constructor of your product class](#appentityproduct-constructor). The plugin still ships the same `PriceTier` resource, the same `PriceTierProvider`, and the same `sylius.order_processor` (priority 15) that calculates per-unit `tier_pricing` adjustments.
 
 ## Requirements
 
@@ -33,6 +33,25 @@ Hook points the plugin attaches to (in case you want to add your own partials al
 ### `App\Entity\Product` mapping format
 
 `Model\ProductTrait::priceTiers` is now mapped via a `#[ORM\OneToMany]` attribute (Doctrine ORM 3 dropped PHPDoc annotation support). If your `App\Entity\Product` uses attribute mapping (the Sylius 2 default) no action is needed — the trait's attribute travels with it. If you map `Product` via XML or YAML, you must add the inverse-side `priceTiers` association in your own mapping file.
+
+### `App\Entity\Product` constructor
+
+`Model\ProductTrait` no longer has a constructor, so a product class that aliases it stops with a fatal error. Remove the alias and call `initializePriceTiers()` instead:
+
+```diff
+-    use TierPricingProductTrait {
+-        TierPricingProductTrait::__construct as private _initializePriceTiers;
+-    }
++    use TierPricingProductTrait;
+
+     public function __construct()
+     {
+         parent::__construct();
+
+-        $this->_initializePriceTiers();
++        $this->initializePriceTiers();
+     }
+```
 
 ### Embedding `PriceTierCollectionType` outside the admin product form
 
