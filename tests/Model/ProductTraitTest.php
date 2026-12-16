@@ -8,7 +8,6 @@ use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Setono\SyliusTierPricingPlugin\Model\PriceTier;
 use Setono\SyliusTierPricingPlugin\Tests\Model\Fixture\ProductTraitFixture;
-use Setono\SyliusTierPricingPlugin\Tests\Model\Fixture\ProductTraitWithAliasedConstructorFixture;
 
 final class ProductTraitTest extends TestCase
 {
@@ -16,14 +15,6 @@ final class ProductTraitTest extends TestCase
     public function it_starts_with_an_empty_collection(): void
     {
         $product = new ProductTraitFixture();
-
-        self::assertTrue($product->getPriceTiers()->isEmpty());
-    }
-
-    #[Test]
-    public function it_starts_with_an_empty_collection_when_the_constructor_is_aliased(): void
-    {
-        $product = new ProductTraitWithAliasedConstructorFixture();
 
         self::assertTrue($product->getPriceTiers()->isEmpty());
     }

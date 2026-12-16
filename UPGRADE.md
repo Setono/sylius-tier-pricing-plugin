@@ -1,6 +1,6 @@
 # Upgrade from 1.x to 2.x
 
-For most consumers the upgrade is two steps: bump the Composer constraints and re-run install. The plugin still ships the same `PriceTier` resource, the same `PriceTierProvider`, and the same `sylius.order_processor` (priority 15) that calculates per-unit `tier_pricing` adjustments.
+For most consumers the upgrade is three steps: bump the Composer constraints, re-run install and [update the constructor of your product class](#appentityproduct-constructor). The plugin still ships the same `PriceTier` resource, the same `PriceTierProvider`, and the same `sylius.order_processor` (priority 15) that calculates per-unit `tier_pricing` adjustments.
 
 ## Requirements
 
@@ -36,7 +36,7 @@ Hook points the plugin attaches to (in case you want to add your own partials al
 
 ### `App\Entity\Product` constructor
 
-`Model\ProductTrait` now has an `initializePriceTiers()` method, so your product no longer has to alias the trait's constructor. The alias still works, but the trait's constructor is deprecated. Replace it when you upgrade:
+`Model\ProductTrait` no longer has a constructor, so a product class that aliases it stops with a fatal error. Remove the alias and call `initializePriceTiers()` instead:
 
 ```diff
 -    use TierPricingProductTrait {

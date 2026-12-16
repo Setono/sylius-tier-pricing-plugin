@@ -14,18 +14,6 @@ trait ProductTrait
     #[ORM\OneToMany(targetEntity: PriceTierInterface::class, mappedBy: 'product', cascade: ['all'], orphanRemoval: true)]
     protected Collection $priceTiers;
 
-    /**
-     * @deprecated Call initializePriceTiers() from your product's own constructor instead of aliasing this one
-     */
-    public function __construct()
-    {
-        $this->initializePriceTiers();
-    }
-
-    /**
-     * Not named _initializePriceTiers(): applications alias the constructor to that name, and PHP fails with a fatal
-     * error when an alias has the same name as another method of the trait.
-     */
     private function initializePriceTiers(): void
     {
         $this->priceTiers = new ArrayCollection();
