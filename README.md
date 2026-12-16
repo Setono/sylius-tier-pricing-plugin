@@ -77,7 +77,7 @@ After install, products in the admin get a **Price tiers** tab (rendered via Twi
 - **Channel** — optional; restricts the tier to one channel.
 - **Variant** — optional; restricts the tier to one variant of the product.
 
-When an order is processed, the `PriceTiersOrderProcessor` (priority 15, runs *before* tax/shipping) picks the best-matching tier per item using the precedence `(channel + variant) > variant > channel > generic`, computes the discount with `RoundingMode::CEILING`, distributes it across units via `sylius.distributor.integer`, and attaches one adjustment per unit.
+When an order is processed, the `PriceTiersOrderProcessor` (priority 15, runs *before* tax/shipping) picks the best-matching tier per item using the precedence `(channel + variant) > variant > channel > generic`, computes the discount with `RoundingMode::Ceiling`, distributes it across units via `sylius.distributor.integer`, and attaches one adjustment per unit.
 
 [ico-version]: https://poser.pugx.org/setono/sylius-tier-pricing-plugin/v/stable
 [ico-license]: https://poser.pugx.org/setono/sylius-tier-pricing-plugin/license

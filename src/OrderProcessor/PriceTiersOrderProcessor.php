@@ -51,7 +51,7 @@ final readonly class PriceTiersOrderProcessor implements OrderProcessorInterface
             // todo test this with many decimals on the discount
             $discount = BigDecimal::of($item->getTotal())
                 ->multipliedBy(BigDecimal::of($priceTier->getDiscount()))
-                ->dividedBy(100, 0, RoundingMode::CEILING)
+                ->dividedBy(100, 0, RoundingMode::Ceiling)
                 ->toInt()
             ;
 
