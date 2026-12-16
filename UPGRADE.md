@@ -34,6 +34,25 @@ Hook points the plugin attaches to (in case you want to add your own partials al
 
 `Model\ProductTrait::priceTiers` is now mapped via a `#[ORM\OneToMany]` attribute (Doctrine ORM 3 dropped PHPDoc annotation support). If your `App\Entity\Product` uses attribute mapping (the Sylius 2 default) no action is needed — the trait's attribute travels with it. If you map `Product` via XML or YAML, you must add the inverse-side `priceTiers` association in your own mapping file.
 
+### `App\Entity\Product` constructor
+
+`Model\ProductTrait` now has an `initializePriceTiers()` method, so your product no longer has to alias the trait's constructor. The alias still works, but the trait's constructor is deprecated. Replace it when you upgrade:
+
+```diff
+-    use TierPricingProductTrait {
+-        TierPricingProductTrait::__construct as private _initializePriceTiers;
+-    }
++    use TierPricingProductTrait;
+
+     public function __construct()
+     {
+         parent::__construct();
+
+-        $this->_initializePriceTiers();
++        $this->initializePriceTiers();
+     }
+```
+
 ### Embedding `PriceTierCollectionType` outside the admin product form
 
 The collection type now extends `Symfony\UX\LiveComponent\Form\Type\LiveCollectionType` so add/delete fire server-side via Symfony UX Live Components. This works automatically inside the admin product form (which is itself a Live Component). If you embed `PriceTierCollectionType` in a custom form somewhere else, that parent form also needs to be a Live Component for add/delete to work — otherwise the buttons render but their actions don't dispatch.

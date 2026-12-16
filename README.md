@@ -39,14 +39,13 @@ use Setono\SyliusTierPricingPlugin\Model\ProductTrait as TierPricingProductTrait
 
 class Product extends BaseProduct implements TierPricingProductInterface
 {
-    use TierPricingProductTrait {
-        TierPricingProductTrait::__construct as private _initializePriceTiers;
-    }
+    use TierPricingProductTrait;
 
     public function __construct()
     {
         parent::__construct();
-        $this->_initializePriceTiers();
+
+        $this->initializePriceTiers();
     }
 }
 ```
