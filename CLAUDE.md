@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Sylius plugin (`setono/sylius-tier-pricing-plugin`) that adds quantity-based price tiers to Sylius. PHP 8.2+, Symfony 6.4/7.4, Sylius ~2.2.5. Source lives in `src/`, namespace `Setono\SyliusTierPricingPlugin\`. Plugin layout follows the Sylius 2 convention — `config/`, `templates/`, `translations/` live at the repo root (not under `src/Resources/`). A full Sylius test app is embedded in `tests/Application/` and used as the kernel for PHPUnit + DI tests.
+Sylius plugin (`setono/sylius-tier-pricing-plugin`) that adds quantity-based price tiers to Sylius. PHP 8.2+, Symfony 6.4/7.4, Sylius ~2.2.5 || ~2.3.0. Source lives in `src/`, namespace `Setono\SyliusTierPricingPlugin\`. Plugin layout follows the Sylius 2 convention — `config/`, `templates/`, `translations/` live at the repo root (not under `src/Resources/`). A full Sylius test app is embedded in `tests/Application/` and used as the kernel for PHPUnit + DI tests.
 
 ## Commands
 
