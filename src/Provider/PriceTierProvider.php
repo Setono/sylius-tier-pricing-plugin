@@ -29,9 +29,7 @@ final readonly class PriceTierProvider implements PriceTierProviderInterface
                 continue;
             }
 
-            if (null === $resolvedPriceTier) {
-                $resolvedPriceTier = $priceTier;
-            }
+            $resolvedPriceTier ??= $priceTier;
 
             if ($priceTier->getQuantity() > $resolvedPriceTier->getQuantity()) {
                 $resolvedPriceTier = $priceTier;
